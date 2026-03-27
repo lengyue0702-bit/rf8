@@ -1,0 +1,1905 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>瑞风RF8 公务型 - 好开又好坐</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink-deep: #1a1a1a;
+      --ink-dark: #2d2d2d;
+      --ink-mid: #4a4a4a;
+      --ink-light: #6b6b6b;
+      --ink-pale: #8a8a8a;
+      --mist-dark: #c5c5c5;
+      --mist-mid: #e0e0e0;
+      --mist-light: #f0f0f0;
+      --mist-white: #f8f8f8;
+      --accent-blue: #4974a4;
+      --accent-blue-light: #6a9bc9;
+      --paper: #faf9f7;
+      --rice-paper: #f5f3ef;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      font-family: 'Noto Sans SC', '微软雅黑', sans-serif;
+      scroll-behavior: smooth;
+      scroll-snap-type: y mandatory;
+    }
+
+    body {
+      background: var(--rice-paper);
+      overflow-x: hidden;
+    }
+
+    .h5-container {
+      width: 100%;
+      max-width: 640px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .page {
+      width: 100%;
+      position: relative;
+      overflow: hidden;
+      scroll-snap-align: start;
+    }
+
+    .page-content {
+      position: relative;
+      z-index: 10;
+    }
+
+    /* ========== 水墨山剪影 ========== */
+    .ink-mountain-silhouette {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 180px;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0;
+      transition: opacity 1s ease-out;
+    }
+
+    .ink-mountain-silhouette.visible {
+      opacity: 1;
+    }
+
+    .ink-mountain-silhouette svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    /* ========== 封面页 ========== */
+    .cover-page {
+      height: 100vh;
+      min-height: 700px;
+      max-height: 972px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      background: linear-gradient(180deg, var(--mist-white) 0%, var(--mist-light) 100%);
+    }
+
+    .logo-section {
+      position: relative;
+      z-index: 20;
+      padding: 1.25rem 1.5rem;
+      flex-shrink: 0;
+      opacity: 0;
+      transform: translateY(-20px);
+      transition: all 0.8s ease-out 0.2s;
+    }
+
+    .logo-section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .logo-image {
+      height: 28px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    /* 主内容区域 */
+    .cover-main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-evenly;
+      padding: 0;
+      position: relative;
+      z-index: 10;
+    }
+
+    /* 图片轮播区域 */
+    .car-showcase {
+      position: relative;
+      width: 88%;
+      max-width: 560px;
+      margin: 0 auto;
+      z-index: 10;
+      opacity: 0;
+      transition: all 1.5s ease-out 0.5s;
+    }
+
+    .car-showcase.visible {
+      opacity: 1;
+    }
+
+    .carousel-container {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .carousel-wrapper {
+      display: flex;
+      transition: transform 0.5s ease-out;
+      touch-action: pan-x;
+    }
+
+    .carousel-slide {
+      min-width: 100%;
+      position: relative;
+    }
+
+    .carousel-slide img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16/9;
+      object-fit: contain;
+      filter: drop-shadow(0 12px 24px rgba(0,0,0,0.08));
+      transition: transform 0.4s ease-out;
+    }
+
+    .carousel-indicators {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 0.75rem;
+    }
+
+    .carousel-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--ink-light);
+      opacity: 0.4;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .carousel-dot.active {
+      opacity: 1;
+      background: var(--accent-blue);
+      width: 18px;
+      border-radius: 3px;
+    }
+
+    .carousel-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 36px;
+      height: 36px;
+      background: rgba(255,255,255,0.9);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0;
+      transition: all 0.3s ease;
+      z-index: 5;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+
+    .carousel-container:hover .carousel-arrow {
+      opacity: 1;
+    }
+
+    .carousel-arrow:hover {
+      background: white;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+    }
+
+    .carousel-arrow svg {
+      width: 18px;
+      height: 18px;
+      stroke: var(--ink-mid);
+    }
+
+    .carousel-arrow-prev { left: 8px; }
+    .carousel-arrow-next { right: 8px; }
+
+    /* 标题区域 */
+    .content-section {
+      position: relative;
+      text-align: center;
+      padding: 0 2rem;
+    }
+
+    .car-name {
+      font-family: 'Noto Serif SC', serif;
+      font-size: 2.25rem;
+      font-weight: 900;
+      color: var(--ink-deep);
+      letter-spacing: 0.15em;
+      margin-bottom: 0.5rem;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.8s ease-out 1s;
+    }
+
+    .car-name.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .car-slogan {
+      font-size: 1rem;
+      color: var(--ink-mid);
+      letter-spacing: 0.3em;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.8s ease-out 1.2s;
+    }
+
+    .car-slogan.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .car-slogan span {
+      display: inline-block;
+      position: relative;
+    }
+
+    .car-slogan span::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent-blue), transparent);
+      opacity: 0.4;
+    }
+
+    /* 价格区域 */
+    .price-section {
+      position: relative;
+      text-align: center;
+      padding: 0 2rem;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.8s ease-out 1.4s;
+    }
+
+    .price-section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .price-inline {
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .price-label {
+      font-size: 0.85rem;
+      color: var(--ink-light);
+      letter-spacing: 0.1em;
+    }
+
+    .price-value {
+      font-family: 'Noto Serif SC', serif;
+      font-size: 2.25rem;
+      font-weight: 900;
+      color: var(--accent-blue);
+      letter-spacing: 0.05em;
+    }
+
+    .price-unit {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--accent-blue);
+    }
+
+    /* 滑动引导 */
+    .scroll-guide {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      z-index: 20;
+      cursor: pointer;
+      opacity: 0;
+      transition: all 0.8s ease-out 2s;
+      padding-bottom: 0.5rem;
+    }
+
+    .scroll-guide.visible {
+      opacity: 1;
+    }
+
+    .scroll-text {
+      font-size: 0.75rem;
+      color: var(--ink-light);
+      letter-spacing: 0.15em;
+    }
+
+    .scroll-arrow {
+      width: 24px;
+      height: 24px;
+      stroke: var(--ink-light);
+      animation: arrowBounce 1.5s ease-in-out infinite;
+    }
+
+    @keyframes arrowBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(6px); }
+    }
+
+    /* ========== 内容页通用 ========== */
+    .content-page {
+      min-height: 100vh;
+      position: relative;
+      background: linear-gradient(180deg, var(--mist-white) 0%, var(--mist-light) 100%);
+    }
+
+    /* 标题区域容器 - 完全居中 */
+    .section-header {
+      width: 100%;
+      padding: 2.5rem 0 1.5rem 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+    }
+
+    .section-title-wrapper {
+      position: relative;
+      display: inline-block;
+      text-align: center;
+    }
+
+    .section-title {
+      font-family: 'Noto Serif SC', serif;
+      font-weight: 900;
+      font-size: 4rem;
+      color: var(--ink-deep);
+      letter-spacing: 0.3em;
+      /* 补偿letter-spacing导致的视觉偏移 */
+      margin-right: -0.3em;
+      opacity: 0;
+      transform: translateY(-30px);
+      transition: all 0.8s ease-out 0.3s;
+      display: block;
+    }
+
+    .section-title.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .section-title-line {
+      position: relative;
+      width: 100%;
+      height: 3px;
+      margin-top: 6px;
+      overflow: hidden;
+    }
+
+    .section-title-line::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, var(--ink-mid), transparent);
+      transition: width 0.8s ease-out 0.6s;
+    }
+
+    .section-title.visible + .section-title-line::after {
+      width: 100%;
+    }
+
+    .section-subtitle {
+      font-size: 0.85rem;
+      color: var(--ink-light);
+      letter-spacing: 0.2em;
+      text-align: center;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.6s ease-out 0.5s;
+      margin-top: 0.75rem;
+    }
+
+    .section-subtitle.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .image-section {
+      position: relative;
+      width: 100%;
+      padding: 1rem 1.25rem;
+    }
+
+    .image-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16/10;
+      border-radius: 12px;
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--mist-mid) 0%, var(--mist-light) 100%);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s ease-out 0.4s;
+    }
+
+    .image-frame.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .image-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease-out;
+    }
+
+    .image-frame:hover img {
+      transform: scale(1.03);
+    }
+
+    .selling-points {
+      position: relative;
+      z-index: 10;
+      padding: 0 1.25rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .point-card {
+      background: rgba(255,255,255,0.85);
+      backdrop-filter: blur(8px);
+      border-radius: 14px;
+      padding: 1rem 1.25rem;
+      position: relative;
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.5s ease-out;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.03);
+      border: 1px solid rgba(200,195,190,0.2);
+    }
+
+    .point-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .point-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 3px;
+      height: 100%;
+      background: linear-gradient(to bottom, var(--accent-blue), var(--ink-light));
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .point-card:hover::before {
+      opacity: 1;
+    }
+
+    .point-card:hover {
+      transform: translateX(6px);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .card-number {
+      font-family: 'Noto Serif SC', serif;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--mist-dark);
+      padding: 3px 8px;
+      background: var(--mist-light);
+      border-radius: 16px;
+      flex-shrink: 0;
+    }
+
+    .card-title {
+      font-family: 'Noto Serif SC', serif;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--ink-dark);
+      line-height: 1.4;
+    }
+
+    .card-title .highlight {
+      color: var(--accent-blue);
+      font-weight: 800;
+    }
+
+    .card-description {
+      font-size: 0.8rem;
+      color: var(--ink-light);
+      line-height: 1.65;
+      padding-left: 2.2rem;
+    }
+
+    .rolling-number {
+      display: inline-block;
+      font-family: 'Noto Serif SC', serif;
+      font-weight: 800;
+      color: var(--accent-blue);
+    }
+
+    /* ========== 政策页 ========== */
+    .policy-page {
+      background: linear-gradient(180deg, var(--mist-white) 0%, var(--mist-light) 100%);
+    }
+
+    .policy-title {
+      font-family: 'Noto Serif SC', serif;
+      font-weight: 700;
+      font-size: 1.5rem;
+      color: var(--ink-deep);
+      letter-spacing: 0.15em;
+      opacity: 0;
+      transform: translateY(-20px);
+      transition: all 0.8s ease-out 0.3s;
+    }
+
+    .policy-title.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .policy-subtitle {
+      font-size: 1rem;
+      color: var(--ink-mid);
+      letter-spacing: 0.1em;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.6s ease-out 0.5s;
+    }
+
+    .policy-subtitle.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .big-number {
+      font-family: 'Noto Serif SC', serif;
+      font-size: 3.5rem;
+      font-weight: 900;
+      color: var(--accent-blue);
+      letter-spacing: 0.05em;
+      line-height: 1.2;
+      opacity: 0;
+      transform: scale(0.8);
+      transition: all 0.8s ease-out 0.6s;
+    }
+
+    .big-number.visible {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .policy-card {
+      background: rgba(255,255,255,0.85);
+      backdrop-filter: blur(8px);
+      border-radius: 16px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+      border: 1px solid rgba(200,195,190,0.2);
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.6s ease-out;
+    }
+
+    .policy-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .policy-card-text {
+      font-size: 0.85rem;
+      color: var(--ink-light);
+      line-height: 1.8;
+    }
+
+    /* ========== 金融表格 ========== */
+    .finance-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: rgba(255,255,255,0.9);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.6s ease-out 0.4s;
+    }
+
+    .finance-table.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .finance-table th {
+      background: var(--ink-mid);
+      color: white;
+      font-weight: 600;
+      font-size: 0.8rem;
+      padding: 0.875rem 0.5rem;
+      text-align: center;
+      letter-spacing: 0.05em;
+    }
+
+    .finance-table td {
+      padding: 0.875rem 0.5rem;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--ink-dark);
+      border-bottom: 1px solid var(--mist-mid);
+    }
+
+    .finance-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .finance-table tr:nth-child(even) td {
+      background: var(--mist-light);
+    }
+
+    .highlight-text {
+      font-family: 'Noto Serif SC', serif;
+      font-weight: 700;
+      font-size: 1.75rem;
+      color: var(--accent-blue);
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.6s ease-out 0.6s;
+    }
+
+    .highlight-text.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* 金融优势卡片 */
+    .finance-advantage-card {
+      background: rgba(255,255,255,0.85);
+      backdrop-filter: blur(8px);
+      border-radius: 14px;
+      padding: 1.25rem 1.5rem;
+      box-shadow: 0 3px 16px rgba(0,0,0,0.04);
+      border: 1px solid rgba(200,195,190,0.2);
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      opacity: 0;
+      transform: translateX(-30px);
+      transition: all 0.5s ease-out;
+    }
+
+    .finance-advantage-card.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .finance-advantage-card:hover {
+      transform: translateX(6px);
+      box-shadow: 0 5px 24px rgba(0,0,0,0.06);
+    }
+
+    .advantage-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent-blue) 0%, var(--accent-blue-light) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(73,116,164,0.2);
+    }
+
+    .advantage-icon svg {
+      width: 24px;
+      height: 24px;
+      stroke: white;
+      stroke-width: 1.5;
+    }
+
+    .advantage-content {
+      flex: 1;
+    }
+
+    .advantage-title {
+      font-family: 'Noto Serif SC', serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--ink-dark);
+      margin-bottom: 0.25rem;
+    }
+
+    .advantage-desc {
+      font-size: 0.75rem;
+      color: var(--ink-light);
+      line-height: 1.5;
+    }
+
+    /* ========== 尾页 ========== */
+    .ending-page {
+      min-height: 100vh;
+      padding-bottom: 2rem;
+      background: linear-gradient(180deg, var(--mist-white) 0%, var(--mist-light) 100%);
+    }
+
+    .config-section {
+      max-height: 45vh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .config-table {
+      width: 100%;
+      background: rgba(255,255,255,0.9);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.6s ease-out 0.3s;
+      border-collapse: collapse;
+    }
+
+    .config-table.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .config-table tr {
+      border-bottom: 1px solid var(--mist-mid);
+    }
+
+    .config-table tr:last-child {
+      border-bottom: none;
+    }
+
+    .config-table td {
+      padding: 0.5rem 0.75rem;
+      font-size: 0.7rem;
+      vertical-align: middle;
+    }
+
+    .config-table td:first-child {
+      color: var(--ink-mid);
+      background: var(--mist-light);
+      width: 42%;
+      white-space: nowrap;
+    }
+
+    .config-table td:last-child {
+      color: var(--ink-dark);
+    }
+
+    .company-info {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.6s ease-out 0.5s;
+    }
+
+    .company-info.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .qr-code-wrapper {
+      width: 90px;
+      height: 90px;
+      border-radius: 8px;
+      overflow: hidden;
+      background: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+
+    .qr-code-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .qr-code-label {
+      font-size: 0.7rem;
+      color: var(--ink-light);
+      margin-top: 0.5rem;
+      text-align: center;
+    }
+
+    /* 免责声明 */
+    .disclaimer {
+      padding: 1.5rem 1.25rem 0;
+      text-align: center;
+      opacity: 0;
+      transition: all 0.6s ease-out 0.7s;
+    }
+
+    .disclaimer.visible {
+      opacity: 1;
+    }
+
+    .disclaimer-text {
+      font-size: 0.6rem;
+      color: var(--ink-pale);
+      line-height: 1.6;
+    }
+
+    /* 页面指示器 */
+    .page-indicator {
+      position: fixed;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      z-index: 100;
+    }
+
+    .indicator-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--ink-light);
+      opacity: 0.3;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .indicator-dot.active {
+      opacity: 1;
+      background: var(--accent-blue);
+      height: 18px;
+      border-radius: 3px;
+    }
+
+    /* 响应式 */
+    @media (min-width: 640px) {
+      .car-name { font-size: 2.75rem; }
+      .section-title { font-size: 4.5rem; }
+      .big-number { font-size: 4rem; }
+      .logo-image { height: 32px; }
+      .price-value { font-size: 2.75rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    .page-divider {
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(180,175,170,0.3), transparent);
+    }
+  </style>
+</head>
+<body>
+  <div class="h5-container">
+    <!-- ========== P1 封面页 ========== -->
+    <section class="page cover-page" id="page1">
+      <div class="logo-section" data-animate>
+        <img src="https://z-cdn-media.chatglm.cn/files/b99e461f-e14e-44b0-af68-0386d4453ca7.png?auth_key=1874488373-c3e56f50bc5d4de08ecbd309c0e1648b-0-e53ab6331bf79b00502d5482ee846435" alt="江淮汽车" class="logo-image">
+      </div>
+
+      <div class="cover-main">
+        <div class="car-showcase" data-animate>
+          <div class="carousel-container" id="carousel">
+            <div class="carousel-wrapper" id="carouselWrapper">
+              <div class="carousel-slide">
+                <img src="https://z-cdn-media.chatglm.cn/files/ada7f20e-5290-4201-b8f8-ad7671b8c440.jpg?auth_key=1874495740-87caae6deccb40eda5cea32de5ec865e-0-7cf1c1d2e766e86793a54c95f85466f4" alt="瑞风RF8行驶图">
+              </div>
+              <div class="carousel-slide">
+                <img src="https://z-cdn-media.chatglm.cn/files/4e881552-6fb0-47ad-b470-6b6582fad3ee.JPG?auth_key=1874511603-9e425e4e33a84001872e87d9f0195ab8-0-6e544de1b55fe1888de73a1738261c6d" alt="瑞风RF8家庭出行">
+              </div>
+              <div class="carousel-slide">
+                <img src="https://z-cdn-media.chatglm.cn/files/a561cb83-74c6-4c1e-83de-4d56cf7ff934.jpg?auth_key=1874511603-45c4520803f84e718bd766a1dfdf11f5-0-460024eb1752a52c3376604458ce390b" alt="瑞风RF8户外场景">
+              </div>
+              <div class="carousel-slide">
+                <img src="https://z-cdn-media.chatglm.cn/files/bc354322-3836-42b6-b6ce-403073f55a1d.jpg?auth_key=1874511603-4be7cfd4f8ad4dd6897e2bf3c20e242e-0-38d7edec9d1566f3bafce56ffeef5398" alt="瑞风RF8都市场景">
+              </div>
+              <div class="carousel-slide">
+                <img src="https://z-cdn-media.chatglm.cn/files/fe0cf013-0f13-4173-9b16-50f9c196ce49.jpg?auth_key=1874511603-d9b4abb153144e3a94605fc2ec616ca5-0-b9bcf18f18754fab58f162a92f1c0695" alt="瑞风RF8侧面展示">
+              </div>
+            </div>
+
+            <div class="carousel-arrow carousel-arrow-prev" id="prevBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M15 18l-6-6 6-6"/>
+              </svg>
+            </div>
+            <div class="carousel-arrow carousel-arrow-next" id="nextBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M9 18l6-6-6-6"/>
+              </svg>
+            </div>
+          </div>
+
+          <div class="carousel-indicators" id="carouselIndicators">
+            <div class="carousel-dot active" data-index="0"></div>
+            <div class="carousel-dot" data-index="1"></div>
+            <div class="carousel-dot" data-index="2"></div>
+            <div class="carousel-dot" data-index="3"></div>
+            <div class="carousel-dot" data-index="4"></div>
+          </div>
+        </div>
+
+        <div class="content-section">
+          <h1 class="car-name" data-animate>瑞风RF8 公务型</h1>
+          <p class="car-slogan" data-animate>
+            <span>好开又好坐</span>
+            <span style="margin-left: 1.5em;">越级智电MPV</span>
+          </p>
+        </div>
+
+        <div class="price-section" data-animate>
+          <div class="price-inline">
+            <span class="price-label">市场指导价</span>
+            <span class="price-value">213900</span>
+            <span class="price-unit">元</span>
+          </div>
+        </div>
+
+        <div class="scroll-guide" data-animate>
+          <span class="scroll-text">滑动探索核心价值</span>
+          <svg class="scroll-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 5v14M19 12l-7 7-7-7"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="ink-mountain-silhouette" data-animate>
+        <svg viewBox="0 0 640 180" preserveAspectRatio="xMidYMax slice">
+          <defs>
+            <linearGradient id="mountainGrad1" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" style="stop-color:#4a4a4a;stop-opacity:0.08" />
+              <stop offset="100%" style="stop-color:#4a4a4a;stop-opacity:0.02" />
+            </linearGradient>
+            <linearGradient id="mountainGrad2" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" style="stop-color:#3a3a3a;stop-opacity:0.06" />
+              <stop offset="100%" style="stop-color:#3a3a3a;stop-opacity:0.01" />
+            </linearGradient>
+            <linearGradient id="mountainGrad3" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" style="stop-color:#2a2a2a;stop-opacity:0.04" />
+              <stop offset="100%" style="stop-color:#2a2a2a;stop-opacity:0.01" />
+            </linearGradient>
+          </defs>
+          <path d="M0,180 L0,100 Q80,60 160,90 Q240,50 320,80 Q400,40 480,70 Q560,30 640,60 L640,180 Z" fill="url(#mountainGrad1)"/>
+          <path d="M0,180 L0,120 Q100,80 200,110 Q300,70 400,100 Q500,60 640,90 L640,180 Z" fill="url(#mountainGrad2)"/>
+          <path d="M0,180 L0,140 Q60,110 120,130 Q200,90 280,120 Q380,80 480,110 Q580,70 640,100 L640,180 Z" fill="url(#mountainGrad3)"/>
+        </svg>
+      </div>
+    </section>
+
+    <div class="page-divider"></div>
+
+    <!-- ========== P2 操控价值 ========== -->
+    <section class="page content-page" id="page2">
+      <div class="page-content">
+        <header class="section-header">
+          <div class="section-title-wrapper">
+            <h2 class="section-title" data-animate>好开</h2>
+            <div class="section-title-line"></div>
+          </div>
+          <p class="section-subtitle" data-animate>瑞风RF8 · 操控价值</p>
+        </header>
+
+        <div class="image-section">
+          <div class="image-frame" data-animate>
+            <img src="https://z-cdn-media.chatglm.cn/files/0cbdc66e-b666-47a8-8744-2ddee7abfb3c.jpg?auth_key=1874487342-1044d7962bec44439a4570f6ed222c87-0-3f0e50824b86e4649ba782f1e3698ffa" alt="瑞风RF8驾驶舱" loading="lazy">
+          </div>
+        </div>
+
+        <section class="selling-points">
+          <article class="point-card" data-delay="0">
+            <div class="card-header">
+              <span class="card-number">01</span>
+              <h3 class="card-title"><span class="rolling-number" data-target="1250">0</span>KM超长续航里程</h3>
+            </div>
+            <p class="card-description">搭载44.55kWh电池，能量密度180Wh/kg。CLTC纯电续航252km，油电综合续航1250km，通勤远行0焦虑</p>
+          </article>
+
+          <article class="point-card" data-delay="100">
+            <div class="card-header">
+              <span class="card-number">02</span>
+              <h3 class="card-title">最低荷电状态油耗<span class="highlight">5.4L</span>/100KM</h3>
+            </div>
+            <p class="card-description">城市通勤无惧拥堵，即使没电也有强动力、低油耗，尽享驾趣愉悦</p>
+          </article>
+
+          <article class="point-card" data-delay="200">
+            <div class="card-header">
+              <span class="card-number">03</span>
+              <h3 class="card-title">首款<span class="highlight">3DHT</span>智慧电混MPV</h3>
+            </div>
+            <p class="card-description">1.5GDI DHE+3DHT智慧电混动力，综合功率310kw，综合扭矩745N·m，三擎四模电驱模式随心切换</p>
+          </article>
+
+          <article class="point-card" data-delay="300">
+            <div class="card-header">
+              <span class="card-number">04</span>
+              <h3 class="card-title">大师团队底盘调教</h3>
+            </div>
+            <p class="card-description">德国大众专家和英国米拉资深大师近300次底盘迭代调教，长途不累、簸路不颠、弯道不飘</p>
+          </article>
+
+          <article class="point-card" data-delay="400">
+            <div class="card-header">
+              <span class="card-number">05</span>
+              <h3 class="card-title">CST舒适制动功能</h3>
+            </div>
+            <p class="card-description">百公里制动距离38.8m，停车平稳不摇头</p>
+          </article>
+
+          <article class="point-card" data-delay="500">
+            <div class="card-header">
+              <span class="card-number">06</span>
+              <h3 class="card-title">高清360全景泊车影像+540度透明底盘</h3>
+            </div>
+            <p class="card-description">全车搭载10个雷达，全方位"扫盲"更安心</p>
+          </article>
+        </section>
+
+        <div class="h-12"></div>
+      </div>
+
+      <div class="ink-mountain-silhouette" data-animate>
+        <svg viewBox="0 0 640 180" preserveAspectRatio="xMidYMax slice">
+          <defs>
+            <linearGradient id="mountainGrad1" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" style="stop-color:#4a4a4a;stop-opacity:0.08" />
+              <stop offset="100%" style="stop-color:#4a4a4a;stop-opacity:0.02" />
+            </linearGradient>
+            <linearGradient id="mountainGrad2" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" style="stop-color:#3a3a3a;stop-opacity:0.06" />
+              <stop offset="100%" style="stop-color:#3a3a3a;stop-opacity:0.01" />
+            </linearGradient>
+            <linearGradient id="mountainGrad3" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" style="stop-color:#2a2a2a;stop-opacity:0.04" />
+              <stop offset="100%" style="stop-color:#2a2a2a;stop-opacity:0.01" />
+            </linearGradient>
+          </defs>
+          <path d="M0,180 L0,100 Q80,60 160,90 Q240,50 320,80 Q400,40 480,70 Q560,30 640,60 L640,180 Z" fill="url(#mountainGrad1)"/>
+          <path d="M0,180 L0,120 Q100,80 200,110 Q300,70 400,100 Q500,60 640,90 L640,180 Z" fill="url(#mountainGrad2)"/>
+          <path d="M0,180 L0,140 Q60,110 120,130 Q200,90 280,120 Q380,80 480,110 Q580,70 640,100 L640,180 Z" fill="url(#mountainGrad3)"/>
+        </svg>
+      </div>
+    </section>
+
+    <div class="page-divider"></div>
+
+    <!-- ========== P3 乘坐价值 ========== -->
+    <section class="page content-page" id="page3">
+      <div class="page-content">
+        <header class="section-header">
+          <div class="section-title-wrapper">
+            <h2 class="section-title" data-animate>好坐</h2>
+            <div class="section-title-line"></div>
+          </div>
+          <p class="section-subtitle" data-animate>瑞风RF8 · 乘坐价值</p>
+        </header>
+
+        <div class="image-section">
+          <div class="image-frame" data-animate>
+            <img src="https://z-cdn-media.chatglm.cn/files/e2298925-b6d8-4547-8e41-cef5f556b4e5.JPG?auth_key=1874504357-38a95e9d1eba4ea7b7cdaed5fdc40f92-0-c596f07ab6772917ec70fb9770d83264" alt="瑞风RF8后排办公场景" loading="lazy">
+          </div>
+        </div>
+
+        <section class="selling-points">
+          <article class="point-card" data-delay="0">
+            <div class="card-header">
+              <span class="card-number">01</span>
+              <h3 class="card-title">黄金车身尺寸</h3>
+            </div>
+            <p class="card-description">5215×1895×1830mm车身尺寸，3100mm轴距，大气宽敞，满足不同场景用车需求</p>
+          </article>
+
+          <article class="point-card" data-delay="100">
+            <div class="card-header">
+              <span class="card-number">02</span>
+              <h3 class="card-title">电动右侧侧滑门</h3>
+            </div>
+            <p class="card-description">电助力自动开合侧滑门，上下车更自如，细节之处尽显尊贵</p>
+          </article>
+
+          <article class="point-card" data-delay="200">
+            <div class="card-header">
+              <span class="card-number">03</span>
+              <h3 class="card-title">LUXURY电动尾门</h3>
+            </div>
+            <p class="card-description">感应式电动尾门，完美化解手中物品过多的尴尬，轻松惬意</p>
+          </article>
+
+          <article class="point-card" data-delay="300">
+            <div class="card-header">
+              <span class="card-number">04</span>
+              <h3 class="card-title">三排独立超长滑轨</h3>
+            </div>
+            <p class="card-description">前、中、后三排可滑动超长滑轨座椅，自由灵活变换空间</p>
+          </article>
+
+          <article class="point-card" data-delay="400">
+            <div class="card-header">
+              <span class="card-number">05</span>
+              <h3 class="card-title">人体工学设计座椅</h3>
+            </div>
+            <p class="card-description">全车座椅"一体式宽肩比造型"，贴合脊柱曲线，久坐不累</p>
+          </article>
+
+          <article class="point-card" data-delay="500">
+            <div class="card-header">
+              <span class="card-number">06</span>
+              <h3 class="card-title"><span class="rolling-number" data-target="700">0</span>-<span class="rolling-number" data-target="2500">0</span>L后备箱容积</h3>
+            </div>
+            <p class="card-description">轻松容纳4个26寸行李箱+3个20寸行李箱，多人出行无忧虑</p>
+          </article>
+        </section>
+
+        <div class="h-12"></div>
+      </div>
+
+      <div class="ink-mountain-silhouette" data-animate>
+        <svg viewBox="0 0 640 180" preserveAspectRatio="xMidYMax slice">
+          <defs>
+            <linearGradient id="mountainGrad1" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" style="stop-color:#4a4a4a;stop-opacity:0.08" />
+              <stop offset="100%" style="stop-color:#4a4a4a;stop-opacity:0.02" />
+            </linearGradient>
+            <linearGradient id="mountainGrad2" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" style="stop-color:#3a3a3a;stop-opacity:0.06" />
+              <stop offset="100%" style="stop-color:#3a3a3a;stop-opacity:0.01" />
+            </linearGradient>
+            <linearGradient id="mountainGrad3" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" style="stop-color:#2a2a2a;stop-opacity:0.04" />
+              <stop offset="100%" style="stop-color:#2a2a2a;stop-opacity:0.01" />
+            </linearGradient>
+          </defs>
+          <path d="M0,180 L0,100 Q80,60 160,90 Q240,50 320,80 Q400,40 480,70 Q560,30 640,60 L640,180 Z" fill="url(#mountainGrad1)"/>
+          <path d="M0,180 L0,120 Q100,80 200,110 Q300,70 400,100 Q500,60 640,90 L640,180 Z" fill="url(#mountainGrad2)"/>
+          <path d="M0,180 L0,140 Q60,110 120,130 Q200,90 280,120 Q380,80 480,110 Q580,70 640,100 L640,180 Z" fill="url(#mountainGrad3)"/>
+        </svg>
+      </div>
+    </section>
+
+    <div class="page-divider"></div>
+
+    <!-- ========== P4 安全价值 ========== -->
+    <section class="page content-page" id="page4">
+      <div class="page-content">
+        <header class="section-header">
+          <div class="section-title-wrapper">
+            <h2 class="section-title" data-animate>越级</h2>
+            <div class="section-title-line"></div>
+          </div>
+          <p class="section-subtitle" data-animate>瑞风RF8 · 安全价值</p>
+        </header>
+
+        <div class="image-section">
+          <div class="image-frame" data-animate>
+            <img src="https://z-cdn-media.chatglm.cn/files/beb5fcf8-c06d-4d95-8d5c-9cd16606cb7f.png?auth_key=1874509488-f669187f86314d44bf6c7f541e47797e-0-3c72f66d3a13d1842e0cf773d297f47d" alt="瑞风RF8车身结构透视" loading="lazy">
+          </div>
+        </div>
+
+        <section class="selling-points">
+          <article class="point-card" data-delay="0">
+            <div class="card-header">
+              <span class="card-number">01</span>
+              <h3 class="card-title">中保研GGGA级高安全认证</h3>
+            </div>
+            <p class="card-description">达成燃油及混动MPV品类史上第一好成绩，权威实力认证，全维守护出行</p>
+          </article>
+
+          <article class="point-card" data-delay="100">
+            <div class="card-header">
+              <span class="card-number">02</span>
+              <h3 class="card-title">首款中汽研中国汽车安全大会双奖MPV</h3>
+            </div>
+            <p class="card-description">荣获中汽研"中国十佳车身"与"最佳结构奖"，硬核打造顶级安全感</p>
+          </article>
+
+          <article class="point-card" data-delay="200">
+            <div class="card-header">
+              <span class="card-number">03</span>
+              <h3 class="card-title">首款中汽研NESTA六维电安全认证MPV</h3>
+            </div>
+            <p class="card-description">充电、电磁、功能、高压、电池、消防六大安全维度，全方位安心护航</p>
+          </article>
+
+          <article class="point-card" data-delay="300">
+            <div class="card-header">
+              <span class="card-number">04</span>
+              <h3 class="card-title">首款中汽研"中国健康汽车"认证MPV</h3>
+            </div>
+            <p class="card-description">全面达成车内挥发性物质（VOC）散发等七项标准指标，守护家人健康</p>
+          </article>
+
+          <article class="point-card" data-delay="400">
+            <div class="card-header">
+              <span class="card-number">05</span>
+              <h3 class="card-title">车体前后部双吸能盒</h3>
+            </div>
+            <p class="card-description">同级唯一，安全不计成本，多一道防护，多一分保障</p>
+          </article>
+
+          <article class="point-card" data-delay="500">
+            <div class="card-header">
+              <span class="card-number">06</span>
+              <h3 class="card-title">全新笼式车身</h3>
+            </div>
+            <p class="card-description">高强度钢占比71.9%，超强扭转刚度32067N·m，给家人最坚实的爱</p>
+          </article>
+        </section>
+
+        <div class="h-12"></div>
+      </div>
+
+      <div class="ink-mountain-silhouette" data-animate>
+        <svg viewBox="0 0 640 180" preserveAspectRatio="xMidYMax slice">
+          <defs>
+            <linearGradient id="mountainGrad1" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" style="stop-color:#4a4a4a;stop-opacity:0.08" />
+              <stop offset="100%" style="stop-color:#4a4a4a;stop-opacity:0.02" />
+            </linearGradient>
+            <linearGradient id="mountainGrad2" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" style="stop-color:#3a3a3a;stop-opacity:0.06" />
+              <stop offset="100%" style="stop-color:#3a3a3a;stop-opacity:0.01" />
+            </linearGradient>
+            <linearGradient id="mountainGrad3" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" style="stop-color:#2a2a2a;stop-opacity:0.04" />
+              <stop offset="100%" style="stop-color:#2a2a2a;stop-opacity:0.01" />
+            </linearGradient>
+          </defs>
+          <path d="M0,180 L0,100 Q80,60 160,90 Q240,50 320,80 Q400,40 480,70 Q560,30 640,60 L640,180 Z" fill="url(#mountainGrad1)"/>
+          <path d="M0,180 L0,120 Q100,80 200,110 Q300,70 400,100 Q500,60 640,90 L640,180 Z" fill="url(#mountainGrad2)"/>
+          <path d="M0,180 L0,140 Q60,110 120,130 Q200,90 280,120 Q380,80 480,110 Q580,70 640,100 L640,180 Z" fill="url(#mountainGrad3)"/>
+        </svg>
+      </div>
+    </section>
+
+    <div class="page-divider"></div>
+
+    <!-- ========== P5 智能价值 ========== -->
+    <section class="page content-page" id="page5">
+      <div class="page-content">
+        <header class="section-header">
+          <div class="section-title-wrapper">
+            <h2 class="section-title" data-animate>智能</h2>
+            <div class="section-title-line"></div>
+          </div>
+          <p class="section-subtitle" data-animate>瑞风RF8 · 智能价值</p>
+        </header>
+
+        <div class="image-section">
+          <div class="image-frame" data-animate>
+            <img src="https://z-cdn-media.chatglm.cn/files/542cd0af-d201-45ed-9f35-4a08ba3ba831.jpg?auth_key=1874504357-37a7950b8afd4d96b21f1e6de4727db5-0-8edf912232dc029f656fb37b31007932" alt="瑞风RF8智能中控交互" loading="lazy">
+          </div>
+        </div>
+
+        <section class="selling-points">
+          <article class="point-card" data-delay="0">
+            <div class="card-header">
+              <span class="card-number">01</span>
+              <h3 class="card-title">智聆车机系统</h3>
+            </div>
+            <p class="card-description">智商、情商"双商"在线，全场景智能体验</p>
+          </article>
+
+          <article class="point-card" data-delay="100">
+            <div class="card-header">
+              <span class="card-number">02</span>
+              <h3 class="card-title">双<span class="highlight">12.3英寸</span>高清智慧联屏</h3>
+            </div>
+            <p class="card-description">沉浸式视觉体验，内置微信车机版，实现即时沟通</p>
+          </article>
+
+          <article class="point-card" data-delay="200">
+            <div class="card-header">
+              <span class="card-number">03</span>
+              <h3 class="card-title">全新讯飞智能语音系统</h3>
+            </div>
+            <p class="card-description">满足多音区精准识别，多种功能可见即可说</p>
+          </article>
+
+          <article class="point-card" data-delay="300">
+            <div class="card-header">
+              <span class="card-number">04</span>
+              <h3 class="card-title">首款搭载讯飞星火认知大模型MPV</h3>
+            </div>
+            <p class="card-description">畅聊共情对话、智慧用车专家、沉浸场景服务、智教互动助手等19个亮点功能</p>
+          </article>
+
+          <article class="point-card" data-delay="400">
+            <div class="card-header">
+              <span class="card-number">05</span>
+              <h3 class="card-title">电动调节外后视镜</h3>
+            </div>
+            <p class="card-description">支持电动调节功能，倒车更安全</p>
+          </article>
+        </section>
+
+        <div class="h-12"></div>
+      </div>
+
+      <div class="ink-mountain-silhouette" data-animate>
+        <svg viewBox="0 0 640 180" preserveAspectRatio="xMidYMax slice">
+          <defs>
+            <linearGradient id="mountainGrad1" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" style="stop-color:#4a4a4a;stop-opacity:0.08" />
+              <stop offset="100%" style="stop-color:#4a4a4a;stop-opacity:0.02" />
+            </linearGradient>
+            <linearGradient id="mountainGrad2" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" style="stop-color:#3a3a3a;stop-opacity:0.06" />
+              <stop offset="100%" style="stop-color:#3a3a3a;stop-opacity:0.01" />
+            </linearGradient>
+            <linearGradient id="mountainGrad3" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" style="stop-color:#2a2a2a;stop-opacity:0.04" />
+              <stop offset="100%" style="stop-color:#2a2a2a;stop-opacity:0.01" />
+            </linearGradient>
+          </defs>
+          <path d="M0,180 L0,100 Q80,60 160,90 Q240,50 320,80 Q400,40 480,70 Q560,30 640,60 L640,180 Z" fill="url(#mountainGrad1)"/>
+          <path d="M0,180 L0,120 Q100,80 200,110 Q300,70 400,100 Q500,60 640,90 L640,180 Z" fill="url(#mountainGrad2)"/>
+          <path d="M0,180 L0,140 Q60,110 120,130 Q200,90 280,120 Q380,80 480,110 Q580,70 640,100 L640,180 Z" fill="url(#mountainGrad3)"/>
+        </svg>
+      </div>
+    </section>
+
+    <div class="page-divider"></div>
+
+    <!-- ========== P6 残值保障 ========== -->
+    <section class="page content-page policy-page" id="page6">
+      <div class="page-content">
+        <header class="pt-12 pb-4 text-center px-6">
+          <h2 class="policy-title" data-animate>残值保障，用车省心</h2>
+          <p class="policy-subtitle mt-3" data-animate>附带残值保障条款的销售模式</p>
+        </header>
+
+        <div class="px-6">
+          <div class="policy-card mt-6" data-animate data-delay="200">
+            <div class="text-center mb-4">
+              <div class="big-number" data-animate data-delay="300">
+                <span class="rolling-number" data-target="3">0</span>年<span class="rolling-number" data-target="8">0</span>万
+              </div>
+              <p class="text-sm" style="color: var(--ink-mid); letter-spacing: 0.1em;">残值保障</p>
+            </div>
+            <div class="policy-card-text">
+              <p class="mb-3"><strong>残值保障：</strong>合作期满3年，若车辆符合标准，通过指定平台销售，若低于保障金额，差额部分由主机厂和租赁公司按6：4比例分摊。</p>
+              <p><strong>自由处理：</strong>租赁公司有权选择继续持有车辆或其他处理方式，后续不再享有残值保障服务。</p>
+            </div>
+          </div>
+
+          <div class="mt-4 text-center">
+            <p class="text-xs mb-4" style="color: var(--ink-light);">更多合作内容可详细洽谈</p>
+            <div class="grid grid-cols-2 gap-3">
+              <div class="policy-card text-center py-6" data-animate data-delay="400">
+                <svg class="w-8 h-8 mx-auto mb-2" style="stroke: var(--accent-blue);" viewBox="0 0 24 24" fill="none" stroke-width="1.5">
+                  <rect x="3" y="4" width="18" height="18" rx="2"/>
+                  <path d="M16 2v4M8 2v4M3 10h18"/>
+                </svg>
+                <p class="text-sm font-medium" style="color: var(--ink-dark);">多种合作周期方案</p>
+              </div>
+              <div class="policy-card text-center py-6" data-animate data-delay="500">
+                <svg class="w-8 h-8 mx-auto mb-2" style="stroke: var(--accent-blue);" viewBox="0 0 24 24" fill="none" stroke-width="1.5">
+                  <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                  <path d="M2 17l10 5 10-5"/>
+                  <path d="M2 12l10 5 10-5"/>
+                </svg>
+                <p class="text-sm font-medium" style="color: var(--ink-dark);">全场景用车解决方案</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="h-16"></div>
+      </div>
+
+      <div class="ink-mountain-silhouette" data-animate>
+        <svg viewBox="0 0 640 180" preserveAspectRatio="xMidYMax slice">
+          <defs>
+            <linearGradient id="mountainGrad1" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" style="stop-color:#4a4a4a;stop-opacity:0.08" />
+              <stop offset="100%" style="stop-color:#4a4a4a;stop-opacity:0.02" />
+            </linearGradient>
+            <linearGradient id="mountainGrad2" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" style="stop-color:#3a3a3a;stop-opacity:0.06" />
+              <stop offset="100%" style="stop-color:#3a3a3a;stop-opacity:0.01" />
+            </linearGradient>
+            <linearGradient id="mountainGrad3" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" style="stop-color:#2a2a2a;stop-opacity:0.04" />
+              <stop offset="100%" style="stop-color:#2a2a2a;stop-opacity:0.01" />
+            </linearGradient>
+          </defs>
+          <path d="M0,180 L0,100 Q80,60 160,90 Q240,50 320,80 Q400,40 480,70 Q560,30 640,60 L640,180 Z" fill="url(#mountainGrad1)"/>
+          <path d="M0,180 L0,120 Q100,80 200,110 Q300,70 400,100 Q500,60 640,90 L640,180 Z" fill="url(#mountainGrad2)"/>
+          <path d="M0,180 L0,140 Q60,110 120,130 Q200,90 280,120 Q380,80 480,110 Q580,70 640,100 L640,180 Z" fill="url(#mountainGrad3)"/>
+        </svg>
+      </div>
+    </section>
+
+    <div class="page-divider"></div>
+
+    <!-- ========== P7 金融支持 ========== -->
+    <section class="page content-page policy-page" id="page7">
+      <div class="page-content">
+        <header class="pt-12 pb-4 text-center px-6">
+          <h2 class="policy-title" data-animate>轻松购车，无压前行</h2>
+          <p class="policy-subtitle mt-3" data-animate>主机厂担保公司金融支持</p>
+        </header>
+
+        <div class="px-6 mt-4">
+          <table class="finance-table" data-animate data-delay="200">
+            <thead>
+              <tr>
+                <th>期限</th>
+                <th>贷款金额</th>
+                <th>月供系数</th>
+                <th>年化费率</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>2年期</td>
+                <td>10000元</td>
+                <td>441.67</td>
+                <td>3%</td>
+              </tr>
+              <tr>
+                <td>3年期</td>
+                <td>10000元</td>
+                <td>302.78</td>
+                <td>3%</td>
+              </tr>
+              <tr>
+                <td>4年期</td>
+                <td>10000元</td>
+                <td>233.34</td>
+                <td>3%</td>
+              </tr>
+              <tr>
+                <td>5年期</td>
+                <td>10000元</td>
+                <td>191.67</td>
+                <td>3%</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="text-center mt-8">
+            <p class="highlight-text" data-animate data-delay="400">最高可至0首付</p>
+          </div>
+
+          <div class="mt-8 flex flex-col gap-3">
+            <div class="finance-advantage-card" data-animate data-delay="500">
+              <div class="advantage-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                  <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                </svg>
+              </div>
+              <div class="advantage-content">
+                <p class="advantage-title">低首付</p>
+                <p class="advantage-desc">灵活首付比例，降低购车门槛</p>
+              </div>
+            </div>
+
+            <div class="finance-advantage-card" data-animate data-delay="600">
+              <div class="advantage-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                  <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                </svg>
+              </div>
+              <div class="advantage-content">
+                <p class="advantage-title">低利率</p>
+                <p class="advantage-desc">年化费率低至3%，减轻还款压力</p>
+              </div>
+            </div>
+
+            <div class="finance-advantage-card" data-animate data-delay="700">
+              <div class="advantage-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                  <circle cx="12" cy="12" r="10"/>
+                  <path d="M12 6v6l4 2"/>
+                </svg>
+              </div>
+              <div class="advantage-content">
+                <p class="advantage-title">高灵活度</p>
+                <p class="advantage-desc">1-5年多种期限可选，自由规划</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="h-16"></div>
+      </div>
+
+      <div class="ink-mountain-silhouette" data-animate>
+        <svg viewBox="0 0 640 180" preserveAspectRatio="xMidYMax slice">
+          <defs>
+            <linearGradient id="mountainGrad1" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" style="stop-color:#4a4a4a;stop-opacity:0.08" />
+              <stop offset="100%" style="stop-color:#4a4a4a;stop-opacity:0.02" />
+            </linearGradient>
+            <linearGradient id="mountainGrad2" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" style="stop-color:#3a3a3a;stop-opacity:0.06" />
+              <stop offset="100%" style="stop-color:#3a3a3a;stop-opacity:0.01" />
+            </linearGradient>
+            <linearGradient id="mountainGrad3" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" style="stop-color:#2a2a2a;stop-opacity:0.04" />
+              <stop offset="100%" style="stop-color:#2a2a2a;stop-opacity:0.01" />
+            </linearGradient>
+          </defs>
+          <path d="M0,180 L0,100 Q80,60 160,90 Q240,50 320,80 Q400,40 480,70 Q560,30 640,60 L640,180 Z" fill="url(#mountainGrad1)"/>
+          <path d="M0,180 L0,120 Q100,80 200,110 Q300,70 400,100 Q500,60 640,90 L640,180 Z" fill="url(#mountainGrad2)"/>
+          <path d="M0,180 L0,140 Q60,110 120,130 Q200,90 280,120 Q380,80 480,110 Q580,70 640,100 L640,180 Z" fill="url(#mountainGrad3)"/>
+        </svg>
+      </div>
+    </section>
+
+    <div class="page-divider"></div>
+
+    <!-- ========== P8 尾页 ========== -->
+    <section class="page content-page ending-page" id="page8">
+      <div class="page-content">
+        <header class="pt-10 pb-3 text-center px-6">
+          <h2 class="policy-title" data-animate>公务型产品配置表</h2>
+          <p class="text-xs mt-2" style="color: var(--ink-light);">下滑查看详细配置</p>
+        </header>
+
+        <div class="px-4 config-section">
+          <table class="config-table" data-animate data-delay="200">
+            <tbody>
+              <tr><td>市场指导价（元）</td><td>213900</td></tr>
+              <tr><td>级别</td><td>中大型MPV</td></tr>
+              <tr><td>能源类型</td><td>插电式混合动力</td></tr>
+              <tr><td>动力类型</td><td>1.5TGDI+3DHT</td></tr>
+              <tr><td>长×宽×高</td><td>5215×1895×1830</td></tr>
+              <tr><td>轴距</td><td>3100</td></tr>
+              <tr><td>车门/座位数</td><td>5/7</td></tr>
+              <tr><td>后备箱容积(L)</td><td>700-2500L</td></tr>
+              <tr><td>发动机进气形式</td><td>涡轮增压</td></tr>
+              <tr><td>发动机功率/扭矩</td><td>120kW/255N·m</td></tr>
+              <tr><td>电动机功率/扭矩</td><td>160kW/350N·m</td></tr>
+              <tr><td>系统综合功率/扭矩</td><td>310kW/745N·m</td></tr>
+              <tr><td>最高车速</td><td>180km/h</td></tr>
+              <tr><td>0-100Km/h加速</td><td>7.3s</td></tr>
+              <tr><td>WLTC综合油耗(L/100km)</td><td>1.27</td></tr>
+              <tr><td>最低荷电状态油耗(L/100km)</td><td>5.4</td></tr>
+              <tr><td>电池类型</td><td>磷酸铁锂</td></tr>
+              <tr><td>电芯品牌</td><td>中创新航</td></tr>
+              <tr><td>电池冷却方式</td><td>液冷</td></tr>
+              <tr><td>CLTC纯电/综合续航</td><td>150/1150km</td></tr>
+              <tr><td>电池能量</td><td>27.6kWh</td></tr>
+              <tr><td>百公里耗电量(kWh/100km)</td><td>15.1</td></tr>
+              <tr><td>快充/慢充功率</td><td>42/6.6kW</td></tr>
+              <tr><td>快充/慢充时间</td><td>25/240min</td></tr>
+              <tr><td>快充电量(%)</td><td>30-80%</td></tr>
+              <tr><td>对外放电功率</td><td>3.3kW</td></tr>
+              <tr><td>能量回收系统</td><td>标配</td></tr>
+              <tr><td>前/后悬架形式</td><td>麦弗逊/多连杆独立悬架</td></tr>
+              <tr><td>轮胎规格</td><td>225/55 R18</td></tr>
+              <tr><td>主/副驾安全气囊</td><td>标配/标配</td></tr>
+              <tr><td>前/后排侧气囊</td><td>标配/-</td></tr>
+              <tr><td>前/后排头部气帘</td><td>标配/标配</td></tr>
+              <tr><td>胎压监测</td><td>标配</td></tr>
+              <tr><td>安全带未系提醒</td><td>前排/二排</td></tr>
+              <tr><td>ISOFIX儿童座椅接口</td><td>二排/三排</td></tr>
+              <tr><td>ABS防抱死</td><td>标配</td></tr>
+              <tr><td>电子制动力分配系统</td><td>标配</td></tr>
+              <tr><td>紧急制动辅助系统</td><td>标配</td></tr>
+              <tr><td>牵引力控制</td><td>标配</td></tr>
+              <tr><td>车身稳定系统(ESP)</td><td>标配</td></tr>
+              <tr><td>前/后泊车雷达</td><td>-/标配</td></tr>
+              <tr><td>驾驶辅助影像</td><td>360度全景影像</td></tr>
+              <tr><td>透明底盘/540度影像</td><td>标配</td></tr>
+              <tr><td>超声波雷达数量</td><td>4个</td></tr>
+              <tr><td>巡航系统</td><td>定速巡航</td></tr>
+              <tr><td>自动驻车</td><td>标配</td></tr>
+              <tr><td>上坡辅助</td><td>标配</td></tr>
+              <tr><td>陡坡缓降(HDC)</td><td>标配</td></tr>
+              <tr><td>侧门形式</td><td>右侧电动左侧手动</td></tr>
+              <tr><td>电动后备厢</td><td>标配</td></tr>
+              <tr><td>座椅材质</td><td>皮质</td></tr>
+              <tr><td>主/副驾电动调节</td><td>标配/-</td></tr>
+              <tr><td>主驾调节方式</td><td>前后/靠背/高低调节</td></tr>
+              <tr><td>副驾调节方式</td><td>前后/靠背调节</td></tr>
+              <tr><td>第二排座椅调节</td><td>前后/靠背调节</td></tr>
+              <tr><td>第二排独立座椅</td><td>标配</td></tr>
+              <tr><td>座椅布局</td><td>2-2-3</td></tr>
+              <tr><td>三排座椅调节</td><td>前后滑动/4/6分体/靠背折叠</td></tr>
+              <tr><td>中控屏幕尺寸</td><td>12.3英寸</td></tr>
+              <tr><td>卫星导航系统</td><td>标配</td></tr>
+              <tr><td>车载智能系统</td><td>智聆系统</td></tr>
+              <tr><td>多媒体充电接口</td><td>USB+Type-C</td></tr>
+              <tr><td>USB/Type-C接口数量</td><td>前排2/后排4</td></tr>
+              <tr><td>多层隔音玻璃</td><td>前挡+前排</td></tr>
+              <tr><td>后排侧隐私玻璃</td><td>标配</td></tr>
+              <tr><td>感应雨刮</td><td>标配</td></tr>
+              <tr><td>空调温度控制方式</td><td>自动空调</td></tr>
+              <tr><td>后排独立空调</td><td>标配</td></tr>
+              <tr><td>温度分区控制</td><td>三区</td></tr>
+              <tr><td>车载空气净化器</td><td>标配</td></tr>
+              <tr><td>负离子发生器</td><td>标配</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="px-6 mt-6">
+          <div class="company-info" data-animate data-delay="400">
+            <div class="text-center mb-5">
+              <p class="text-sm font-medium mb-1" style="color: var(--ink-dark);">安徽江淮汽车股份有限公司</p>
+              <p class="text-xs" style="color: var(--ink-light);">安徽省合肥市包河区东流路176号</p>
+              <p class="text-xs mt-1" style="color: var(--ink-light);">服务热线：4008-8899331</p>
+            </div>
+
+            <div class="flex justify-center gap-5">
+              <div class="text-center">
+                <div class="qr-code-wrapper mb-2">
+                  <img src="https://z-cdn-media.chatglm.cn/files/4818290e-c3e8-47fb-bbbf-5ab8b883c228.jpg?auth_key=1874510024-cd0f96cf61184f2a9e149b82fec4ddc0-0-901868eff7765cc390b136e33d75b3d6" alt="JAC小程序码">
+                </div>
+                <p class="qr-code-label">扫码了解更多</p>
+              </div>
+              <div class="text-center">
+                <div class="qr-code-wrapper mb-2">
+                  <img src="https://z-cdn-media.chatglm.cn/files/c261f645-84bf-48a3-a75e-de65fafb52f0.jpg?auth_key=1874510024-fc192eb5e2e044478a41022bdbecd17b-0-9f6e41e8bddcb380449678e202fdaf5e" alt="JAC企业二维码">
+                </div>
+                <p class="qr-code-label">联系我们</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="disclaimer" data-animate data-delay="600">
+          <p class="disclaimer-text">*该文件为江淮瑞风RF8购车及相关服务的介绍性文件，具体信息以官网为准或咨询公司业务人员</p>
+        </div>
+      </div>
+
+      <div class="ink-mountain-silhouette" data-animate>
+        <svg viewBox="0 0 640 180" preserveAspectRatio="xMidYMax slice">
+          <defs>
+            <linearGradient id="mountainGrad1" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" style="stop-color:#4a4a4a;stop-opacity:0.08" />
+              <stop offset="100%" style="stop-color:#4a4a4a;stop-opacity:0.02" />
+            </linearGradient>
+            <linearGradient id="mountainGrad2" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" style="stop-color:#3a3a3a;stop-opacity:0.06" />
+              <stop offset="100%" style="stop-color:#3a3a3a;stop-opacity:0.01" />
+            </linearGradient>
+            <linearGradient id="mountainGrad3" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" style="stop-color:#2a2a2a;stop-opacity:0.04" />
+              <stop offset="100%" style="stop-color:#2a2a2a;stop-opacity:0.01" />
+            </linearGradient>
+          </defs>
+          <path d="M0,180 L0,100 Q80,60 160,90 Q240,50 320,80 Q400,40 480,70 Q560,30 640,60 L640,180 Z" fill="url(#mountainGrad1)"/>
+          <path d="M0,180 L0,120 Q100,80 200,110 Q300,70 400,100 Q500,60 640,90 L640,180 Z" fill="url(#mountainGrad2)"/>
+          <path d="M0,180 L0,140 Q60,110 120,130 Q200,90 280,120 Q380,80 480,110 Q580,70 640,100 L640,180 Z" fill="url(#mountainGrad3)"/>
+        </svg>
+      </div>
+    </section>
+  </div>
+
+  <div class="page-indicator" id="page-indicator"></div>
+
+  <script>
+    // ========== 轮播功能 ==========
+    const carouselWrapper = document.getElementById('carouselWrapper');
+    const carouselIndicators = document.getElementById('carouselIndicators');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const totalSlides = 5;
+    let currentSlide = 0;
+    let startX = 0;
+    let isDragging = false;
+
+    function goToSlide(index) {
+      if (index < 0) index = totalSlides - 1;
+      if (index >= totalSlides) index = 0;
+      currentSlide = index;
+      carouselWrapper.style.transform = `translateX(-${currentSlide * 100}%)`;
+      const dots = carouselIndicators.querySelectorAll('.carousel-dot');
+      dots.forEach((dot, i) => dot.classList.toggle('active', i === currentSlide));
+    }
+
+    function nextSlide() { goToSlide(currentSlide + 1); }
+    function prevSlide() { goToSlide(currentSlide - 1); }
+
+    prevBtn.addEventListener('click', prevSlide);
+    nextBtn.addEventListener('click', nextSlide);
+    carouselIndicators.querySelectorAll('.carousel-dot').forEach((dot, index) => {
+      dot.addEventListener('click', () => goToSlide(index));
+    });
+
+    carouselWrapper.addEventListener('touchstart', (e) => {
+      startX = e.touches[0].clientX;
+      isDragging = true;
+    }, { passive: true });
+
+    carouselWrapper.addEventListener('touchend', (e) => {
+      if (!isDragging) return;
+      isDragging = false;
+      const endX = e.changedTouches[0].clientX;
+      const diff = startX - endX;
+      if (Math.abs(diff) > 50) diff > 0 ? nextSlide() : prevSlide();
+    }, { passive: true });
+
+    carouselWrapper.addEventListener('mousedown', (e) => {
+      startX = e.clientX;
+      isDragging = true;
+      e.preventDefault();
+    });
+
+    carouselWrapper.addEventListener('mouseup', (e) => {
+      if (!isDragging) return;
+      isDragging = false;
+      const endX = e.clientX;
+      const diff = startX - endX;
+      if (Math.abs(diff) > 50) diff > 0 ? nextSlide() : prevSlide();
+    });
+
+    carouselWrapper.addEventListener('mouseleave', () => { isDragging = false; });
+
+    // ========== 页面功能 ==========
+    const pages = document.querySelectorAll('.page');
+    const pageIndicator = document.getElementById('page-indicator');
+    let currentPageIndex = 0;
+
+    function createIndicator() {
+      pages.forEach((_, index) => {
+        const dot = document.createElement('div');
+        dot.className = 'indicator-dot' + (index === 0 ? ' active' : '');
+        dot.addEventListener('click', () => scrollToPage(index));
+        pageIndicator.appendChild(dot);
+      });
+    }
+
+    function updateIndicator(index) {
+      pageIndicator.querySelectorAll('.indicator-dot').forEach((dot, i) => dot.classList.toggle('active', i === index));
+    }
+
+    function scrollToPage(index) {
+      if (index >= 0 && index < pages.length) pages[index].scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // ========== 数字滚动动画 ==========
+    function animateNumber(element, target) {
+      const duration = 2000;
+      const startTime = performance.now();
+      
+      function update(currentTime) {
+        const elapsed = currentTime - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const easeOut = 1 - Math.pow(1 - progress, 3);
+        const current = Math.floor(target * easeOut);
+        element.textContent = current.toLocaleString();
+        if (progress < 1) requestAnimationFrame(update);
+      }
+      
+      requestAnimationFrame(update);
+    }
+
+    // ========== 页面观察器 ==========
+    const pageObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const pageIndex = Array.from(pages).indexOf(entry.target);
+          currentPageIndex = pageIndex;
+          updateIndicator(pageIndex);
+          triggerPageAnimations(entry.target);
+        }
+      });
+    }, { threshold: 0.5 });
+
+    function triggerPageAnimations(page) {
+      page.querySelectorAll('.ink-mountain-silhouette').forEach(el => el.classList.add('visible'));
+
+      page.querySelectorAll('[data-animate]').forEach((el) => {
+        const delay = parseInt(el.dataset.delay) || 0;
+        setTimeout(() => {
+          el.classList.add('visible');
+          el.querySelectorAll('.rolling-number').forEach(num => {
+            const target = parseInt(num.dataset.target);
+            if (target && !num.dataset.animated) {
+              num.dataset.animated = 'true';
+              animateNumber(num, target);
+            }
+          });
+        }, delay);
+      });
+
+      page.querySelectorAll('.point-card').forEach((card) => {
+        const delay = parseInt(card.dataset.delay) || 0;
+        setTimeout(() => {
+          card.classList.add('visible');
+          card.querySelectorAll('.rolling-number').forEach(num => {
+            const target = parseInt(num.dataset.target);
+            if (target && !num.dataset.animated) {
+              num.dataset.animated = 'true';
+              animateNumber(num, target);
+            }
+          });
+        }, delay + 300);
+      });
+
+      page.querySelectorAll('.finance-advantage-card').forEach((card) => {
+        const delay = parseInt(card.dataset.delay) || 0;
+        setTimeout(() => card.classList.add('visible'), delay);
+      });
+    }
+
+    function initFirstPage() { triggerPageAnimations(pages[0]); }
+
+    pages.forEach(page => pageObserver.observe(page));
+
+    document.querySelectorAll('.point-card, .policy-card, .finance-advantage-card').forEach(card => {
+      card.addEventListener('touchstart', function() { this.style.transform = 'translateX(6px) scale(1.01)'; }, { passive: true });
+      card.addEventListener('touchend', function() { this.style.transform = ''; }, { passive: true });
+    });
+
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (prefersReducedMotion.matches) {
+      document.querySelectorAll('[data-animate], .point-card, .ink-mountain-silhouette, .finance-advantage-card, .disclaimer, .price-section').forEach(el => {
+        el.classList.add('visible');
+        el.style.opacity = '1';
+        el.style.transform = 'none';
+      });
+      document.querySelectorAll('.rolling-number').forEach(num => {
+        const target = parseInt(num.dataset.target);
+        if (target) num.textContent = target.toLocaleString();
+      });
+    }
+
+    createIndicator();
+    initFirstPage();
+  </script>
+</body>
+</html>
